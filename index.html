@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew Christensen</title>
+<meta name="description" content="Matthew Christensen builds software that is clear to use and careful with people's data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <a href="#top">Matthew Christensen</a>
+  <div><a href="#experience">Experience</a><a href="#work">Work</a><a href="#process">How I work</a><a href="#contact">Contact</a></div>
+</nav>
+
+<main>
+  <section class="scene hero" id="top" aria-label="Introduction">
+    <div class="stage">
+      <svg class="doodle hero-doodle" viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path class="draw" d="M20 150L90 70L170 120L250 40L300 90"/><path class="draw" d="M90 70L130 20M170 120L200 180M250 40L280 150"/></g><g fill="currentColor"><circle class="node" cx="20" cy="150" r="5"/><circle class="node" cx="90" cy="70" r="7"/><circle class="node" cx="170" cy="120" r="6"/><circle class="node" cx="250" cy="40" r="8"/><circle class="node" cx="300" cy="90" r="5"/><circle class="node" cx="130" cy="20" r="4"/><circle class="node" cx="200" cy="180" r="4"/><circle class="node" cx="280" cy="150" r="4"/></g></svg>
+      <div class="copy">
+        <h1>Matthew Christensen</h1>
+        <p class="lead">I build software that is clear to use and careful with people's data.</p>
+        <p class="sub">First-class Computer Science graduate from Queen's University Belfast, with a year of production experience in C#, .NET and Azure DevOps. Based in Belfast.</p>
+      </div>
+      <div class="media"><img src="img/matthew.jpg" alt="Matthew in front of the Lanyon Building at Queen's University Belfast" width="1200" height="1852" fetchpriority="high"></div>
+      <p class="caption">Queen's University Belfast, where I studied Computer Science</p>
+    </div>
+  </section>
+
+  <section class="scene exp" id="experience" aria-labelledby="exp-title">
+    <div class="stage">
+      <div class="media"><img src="img/lanyon.jpg" alt="The Lanyon Building at Queen's University Belfast under a blue sky" title="Photo by Tom Parnell, CC BY-SA 2.0" width="896" height="1344" loading="lazy"></div>
+      <div class="copy">
+        <h2 id="exp-title">Experience</h2>
+        <ol class="items">
+          <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M8 40V12l14-6v34M22 14h18v26M4 40h40M13 16v2M13 24v2M13 32v2M29 22h4M29 30h4"/></g></svg><div><h3>Software Engineer Intern, Intapp</h3><p class="when">Year-long placement, Belfast. August 2024 to July 2025</p><p>Built and shipped C# and .NET features through Azure DevOps pipelines. Traced recurring integration issues between the product, Outlook, SharePoint and external APIs to their root cause, and grouped linked bugs so each was fixed in one change.</p></div></li>
+          <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M4 18l20-9 20 9-20 9zM12 22v10c0 4 24 4 24 0V22M44 18v12"/></g></svg><div><h3>Bachelor of Computer Science, Queen's University Belfast</h3><p class="when">2022 to 2026. First Class (71%)</p><p>Coursework in deep learning, data structures and algorithms, and cloud computing. Final-year project: Unity.</p></div></li>
+          <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M17 14l-10 10 10 10M31 14l10 10-10 10M27 8l-6 32"/></g></svg><div><h3>Skills</h3><p>C#, .NET, TypeScript, JavaScript, SQL, Python, Go, React, Next.js, Node.js, FastAPI, Docker, Kubernetes, PostgreSQL, Azure DevOps, GitHub Actions, Claude API and MCP.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene work" id="work" aria-labelledby="work-title">
+    <div class="stage">
+      <h2 id="work-title">Selected work</h2>
+      <div class="projects">
+        <article class="proj">
+          <div class="text">
+            <h3>writgate</h3>
+            <p>Lets AI agents use a company's API without being handed the keys to everything. It turns an OpenAPI spec into MCP tools, checks every call against a permission policy, and writes it to a tamper-evident log before anything reaches the API.</p>
+            <p class="meta">Go, MCP, OpenAPI. Version 0.1.0 released December 2026.</p>
+            <p class="links"><a href="https://github.com/mattchris3/writgate">Code and demo recording</a></p>
+          </div>
+          <figure class="widget" data-w="writgate" aria-label="Try writgate: send calls from an agent and check the audit log"><noscript><svg viewBox="0 0 400 300" role="img" aria-label="An agent's request passes through writgate, which writes it to a log, before it reaches the API"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="125" width="100" height="50" rx="4"/><rect x="150" y="105" width="100" height="90" rx="4"/><rect x="290" y="125" width="100" height="50" rx="4"/><rect x="150" y="235" width="100" height="44" rx="4"/><path d="M110 150h40M250 150h40M200 195v40"/></g><g fill="currentColor" text-anchor="middle"><text x="60" y="155">Agent</text><text x="200" y="155">writgate</text><text x="340" y="155">API</text><text x="200" y="262">Audit log</text></g></svg></noscript></figure>
+        </article>
+        <article class="proj">
+          <div class="text">
+            <h3>Unity</h3>
+            <p>Organisations in a partnership log the meetings they hold, every participant confirms or disputes each record, and only meetings confirmed by all of them shape the network graph. My final-year project, later rebuilt with strict TypeScript, tested security rules and automatic deployment.</p>
+            <p class="meta">React, TypeScript, D3, Firebase. 51 automated tests.</p>
+            <p class="links"><a href="https://unity-network.web.app">Live demo, no sign-up</a><a href="https://github.com/mattchris3/stakeholder-network-analysis">Code</a></p>
+          </div>
+          <figure class="widget" data-w="unity" aria-label="Try Unity: drag organisations, log a meeting and confirm it"><noscript><svg viewBox="0 0 400 300" role="img" aria-label="A network of organisations linked by verified meetings"><g stroke="currentColor" stroke-width="2"><path d="M200 150L90 80M200 150L100 230M200 150L310 70M200 150L320 220M90 80L100 230M310 70L320 220M200 150L200 40M90 80L200 40M310 70L200 40M200 150L200 265"/></g><g fill="currentColor"><circle cx="200" cy="150" r="18"/><circle cx="90" cy="80" r="11"/><circle cx="100" cy="230" r="11"/><circle cx="310" cy="70" r="11"/><circle cx="320" cy="220" r="11"/><circle cx="200" cy="40" r="8"/><circle cx="200" cy="265" r="8"/></g></svg></noscript></figure>
+        </article>
+        <article class="proj">
+          <div class="text">
+            <h3>IP Checker</h3>
+            <p>Paste a list of IP addresses and six independent services check it, each written in the language that suited it, behind a gateway and a reverse proxy. The interface draws every request as it travels to the service that answers it.</p>
+            <p class="meta">C#, Node.js, Python, PHP, React, Docker. 120 tests across four languages.</p>
+            <p class="links"><a href="https://github.com/mattchris3/ipchecker-microservices">Code, runs with one Docker command</a></p>
+          </div>
+          <figure class="widget" data-w="ip" aria-label="Try IP Checker: run six checks on a list of addresses"><noscript><svg viewBox="0 0 400 300" role="img" aria-label="A gateway sending requests to six services"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="125" width="110" height="50" rx="4"/><path d="M120 150L250 35M120 150L250 81M120 150L250 127M120 150L250 173M120 150L250 219M120 150L250 265"/><rect x="250" y="22" width="140" height="26" rx="3"/><rect x="250" y="68" width="140" height="26" rx="3"/><rect x="250" y="114" width="140" height="26" rx="3"/><rect x="250" y="160" width="140" height="26" rx="3"/><rect x="250" y="206" width="140" height="26" rx="3"/><rect x="250" y="252" width="140" height="26" rx="3"/></g><g fill="currentColor" text-anchor="middle"><text x="65" y="155">Gateway</text><text x="320" y="40">C#</text><text x="320" y="86">C#</text><text x="320" y="132">Python</text><text x="320" y="178">Node.js</text><text x="320" y="224">PHP</text><text x="320" y="270">PHP</text></g></svg></noscript></figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene process" id="process" aria-labelledby="process-title">
+    <div class="stage">
+      <div class="copy">
+        <h2 id="process-title">How I work</h2>
+        <p class="lede">The same loop on every project, from writgate to this site: professional in how it's planned, creative in how it looks, technical in how it's proven.</p>
+        <ol class="steps">
+          <li data-i="0"><h3>Understand</h3><p>I read the code and the notes before asking anything. Who is it for, what do they do today without it, and what is the smallest version worth building?</p></li>
+          <li data-i="1"><h3>Plan</h3><p>A one-page spec comes before any code: the problem, the decisions and why, what's left out, and the five things most likely to hurt a real user. Once it's agreed, it's split into small tasks that each have a check.</p></li>
+          <li data-i="2"><h3>Design</h3><p>One reference per project, never a blend. I put two or three real directions side by side, pick one, then check it on a phone, with a keyboard and for contrast. Generic, template-looking design isn't good enough.</p></li>
+          <li data-i="3"><h3>Build</h3><p>I direct AI coding agents that work from a written playbook of rules, and I make the product calls. Each task lands small and with its own test, so it can be checked on its own.</p></li>
+          <li data-i="4"><h3>Review</h3><p>A fresh reviewer that didn't write the change reads the whole diff. Every new test has to fail without the fix, and anything that guards input, permissions or money gets ten minutes of trying to break it.</p></li>
+          <li data-i="5"><h3>Ship</h3><p>Nothing goes public before a security audit covering access, secrets, untrusted input, payments and agent risks. What I learned goes back into the playbook for the next project.</p></li>
+        </ol>
+      </div>
+      <svg class="loop" viewBox="0 0 600 520" role="img" aria-label="Six steps in a loop: understand, plan, design, build, review and ship, with lessons going back into a playbook">
+        <path class="track" d="M150 60H480A90 90 0 0 1 480 240H120A90 90 0 0 1 120 60H150"/>
+        <path class="track-on" d="M150 60H480A90 90 0 0 1 480 240H120A90 90 0 0 1 120 60H150"/>
+        <g class="pb"><path d="M268 128c12-6 22-6 32 0 10-6 20-6 32 0v40c-12-6-22-6-32 0-10-6-20-6-32 0zM300 128v40"/><text x="300" y="194" text-anchor="middle">Playbook</text></g>
+        <g class="nodes">
+          <g data-i="0"><circle cx="150" cy="60" r="9"/><text x="150" y="34" text-anchor="middle">Understand</text></g>
+          <g data-i="1"><circle cx="300" cy="60" r="9"/><text x="300" y="34" text-anchor="middle">Plan</text></g>
+          <g data-i="2"><circle cx="450" cy="60" r="9"/><text x="450" y="34" text-anchor="middle">Design</text></g>
+          <g data-i="3"><circle cx="450" cy="240" r="9"/><text x="450" y="276" text-anchor="middle">Build</text></g>
+          <g data-i="4"><circle cx="300" cy="240" r="9"/><text x="300" y="276" text-anchor="middle">Review</text></g>
+          <g data-i="5"><circle cx="150" cy="240" r="9"/><text x="150" y="276" text-anchor="middle">Ship</text></g>
+        </g>
+        <g class="arts" aria-hidden="true">
+          <g class="art" data-i="0">
+            <g class="ln"><path style="--k:0" d="M130 330h80l20 20v110h-100z"/><path style="--k:1" d="M260 330h80l20 20v110h-100z"/><path style="--k:2" d="M390 330h80l20 20v110h-100z"/>
+            <path style="--k:3" d="M146 370h60M146 390h44M146 410h56M276 370h60M276 390h44M276 410h56M406 370h60M406 390h44M406 410h56"/></g>
+            <g class="ln acc"><circle style="--k:4" cx="318" cy="396" r="34"/><path style="--k:5" d="M342 420l28 28"/></g>
+            <text x="180" y="496" text-anchor="middle">Code</text><text x="310" y="496" text-anchor="middle">Notes</text><text x="440" y="496" text-anchor="middle">Users</text>
+          </g>
+          <g class="art" data-i="1">
+            <g class="ln"><path style="--k:0" d="M190 322h220v190h-220z"/><path style="--k:2" d="M210 362h150M210 402h120M210 442h140M210 482h100"/></g>
+            <text x="210" y="352">Problem</text><text x="210" y="392">Decisions</text><text x="210" y="432">Not included</text><text x="210" y="472">What could go wrong</text>
+          </g>
+          <g class="art" data-i="2">
+            <g class="ln"><path style="--k:0" d="M70 330h140v110h-140z"/><path style="--k:1" d="M230 330h140v110h-140z"/><path style="--k:2" d="M390 330h140v110h-140z"/>
+            <path style="--k:3" d="M84 350h50M84 366h40M84 382h46M146 348v80M250 372h100M266 392h68"/><circle style="--k:4" cx="300" cy="358" r="12"/></g>
+            <rect class="fill" x="398" y="338" width="124" height="94"/><path class="ln inv" style="--k:4" d="M412 410h70M412 392h96"/>
+            <path class="ln sel" style="--k:5" d="M64 324h152v122h-152z"/>
+            <text x="140" y="472" text-anchor="middle">A, chosen</text><text x="300" y="472" text-anchor="middle">B</text><text x="460" y="472" text-anchor="middle">C</text>
+          </g>
+          <g class="art" data-i="3">
+            <text x="130" y="336">Task</text><text x="420" y="336">Check</text>
+            <g class="ln"><path style="--k:0" d="M130 362h200M130 412h240M130 462h170"/></g>
+            <g class="ok"><circle style="--k:2" cx="440" cy="362" r="13"/><circle style="--k:3" cx="440" cy="412" r="13"/><circle style="--k:4" cx="440" cy="462" r="13"/></g>
+            <path class="ln tk" style="--k:5" d="M434 362l5 5 8-9M434 412l5 5 8-9M434 462l5 5 8-9"/>
+          </g>
+          <g class="art" data-i="4">
+            <rect class="del" x="90" y="340" width="220" height="16"/><rect class="add" x="90" y="364" width="250" height="16"/><rect class="add" x="90" y="388" width="180" height="16"/>
+            <g class="ln"><path style="--k:0" d="M90 420h200M90 444h150M90 468h210"/></g>
+            <text x="370" y="372">Without the fix</text><text x="370" y="444">With the fix</text>
+            <path class="ln bad" style="--k:2" d="M372 386l14 14M386 386l-14 14"/>
+            <path class="ln acc" style="--k:4" d="M372 466l6 6 12-14"/>
+          </g>
+          <g class="art" data-i="5">
+            <path class="ln" style="--k:0" d="M190 330l60 20v50c0 40-30 60-60 74-30-14-60-34-60-74v-50z"/>
+            <path class="ln acc" style="--k:2" d="M168 404l16 16 30-34"/>
+            <text x="330" y="352">Access</text><text x="330" y="380">Secrets</text><text x="330" y="408">Untrusted input</text><text x="330" y="436">Payments</text><text x="330" y="464">Agent risks</text>
+            <path class="ln acc" style="--k:4" d="M510 346l5 5 9-10M510 374l5 5 9-10M510 402l5 5 9-10M510 430l5 5 9-10M510 458l5 5 9-10"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="scene brain" id="brain" aria-labelledby="brain-title">
+    <div class="stage">
+      <div class="copy">
+        <h2 id="brain-title">A second brain for the work</h2>
+        <p class="lede">I keep a written system that any AI or person can read: who does which job, what we decided and what we learned. It's how the work gets better from one project to the next, with evidence instead of guesses.</p>
+        <ol class="steps">
+          <li data-i="0"><h3>Store</h3><p>A lead hands each job to one of five departments with a written brief. Every rule, decision and lesson is filed where it belongs: standing rules, a dated journal, reusable knowledge and each project's own notes. Personal details live in a separate store that is only opened with my yes.</p></li>
+          <li data-i="1"><h3>Review</h3><p>Each department is tested on a real task against a checklist fixed before the run. A fresh reviewer scores every line as pass, partly or fail, checks the evidence itself instead of trusting the report, and I judge last.</p></li>
+          <li data-i="2"><h3>Adjust</h3><p>Every partly or fail becomes a change to that department's instructions, or a written reason to leave it. The same task then runs again from scratch to prove the change helped. A lesson only becomes a rule once I agree.</p></li>
+        </ol>
+      </div>
+      <svg class="loop map" viewBox="0 0 600 520" role="img" aria-label="A lead hands work to five departments, coding, design, research, content and office, which write to four kinds of memory: rules, journal, knowledge and project notes">
+        <g class="wire"><path d="M300 60v24M60 84h464M60 84v26M176 84v26M292 84v26M408 84v26M524 84v26M60 146v36M176 146v36M292 146v36M408 146v36M524 146v36M60 182h464M120 182v38M240 182v38M360 182v38M480 182v38"/></g>
+        <g class="box lead"><rect x="250" y="20" width="100" height="40" rx="4"/><text x="300" y="45" text-anchor="middle">Lead</text></g>
+        <g class="depts">
+          <g class="box"><rect x="12" y="110" width="96" height="36" rx="4"/><text x="60" y="133" text-anchor="middle">Coding</text></g>
+          <g class="box" data-k="design"><rect x="128" y="110" width="96" height="36" rx="4"/><text x="176" y="133" text-anchor="middle">Design</text></g>
+          <g class="box"><rect x="244" y="110" width="96" height="36" rx="4"/><text x="292" y="133" text-anchor="middle">Research</text></g>
+          <g class="box"><rect x="360" y="110" width="96" height="36" rx="4"/><text x="408" y="133" text-anchor="middle">Content</text></g>
+          <g class="box"><rect x="476" y="110" width="96" height="36" rx="4"/><text x="524" y="133" text-anchor="middle">Office</text></g>
+        </g>
+        <g class="files">
+          <g class="file" data-k="rules"><path d="M92 220h44l12 12v48h-56z"/><text x="120" y="302" text-anchor="middle">Rules</text></g>
+          <g class="file"><path d="M212 220h44l12 12v48h-56z"/><text x="240" y="302" text-anchor="middle">Journal</text></g>
+          <g class="file"><path d="M332 220h44l12 12v48h-56z"/><text x="360" y="302" text-anchor="middle">Knowledge</text></g>
+          <g class="file"><path d="M452 220h44l12 12v48h-56z"/><text x="480" y="302" text-anchor="middle">Projects</text></g>
+        </g>
+        <g class="arts" aria-hidden="true">
+          <g class="art" data-i="0">
+            <g class="ln"><path style="--k:0" d="M262 360h60l16 16v84h-76z"/><path style="--k:2" d="M286 416h28v22h-28zM290 416v-8a10 10 0 0 1 20 0v8"/></g>
+            <text x="300" y="492" text-anchor="middle">Private, opened only with my yes</text>
+          </g>
+          <g class="art" data-i="1">
+            <text x="140" y="362">Scorecard</text>
+            <g class="ln"><path style="--k:0" d="M140 390h220M140 424h190M140 458h240M140 492h200"/></g>
+            <path class="ln acc" style="--k:2" d="M400 384l6 6 12-13M400 418l6 6 12-13"/>
+            <path class="ln mid" style="--k:3" d="M400 458h18"/>
+            <path class="ln bad" style="--k:4" d="M402 486l14 14M416 486l-14 14"/>
+            <text x="432" y="395">pass</text><text x="432" y="429">pass</text><text x="432" y="463">partly</text><text x="432" y="497">fail</text>
+          </g>
+          <g class="art" data-i="2">
+            <g class="box bad"><rect x="20" y="380" width="100" height="40" rx="4"/><text x="70" y="405" text-anchor="middle">Fail</text></g>
+            <g class="box"><rect x="160" y="380" width="140" height="40" rx="4"/><text x="230" y="405" text-anchor="middle">Change the rule</text></g>
+            <g class="box"><rect x="340" y="380" width="110" height="40" rx="4"/><text x="395" y="405" text-anchor="middle">Run again</text></g>
+            <g class="box good"><rect x="490" y="380" width="90" height="40" rx="4"/><text x="535" y="405" text-anchor="middle">Pass</text></g>
+            <g class="ln"><path style="--k:1" d="M120 400h36M300 400h36M450 400h36"/><path style="--k:3" d="M395 420v40H230v-40"/></g>
+            <path class="ln acc" style="--k:4" d="M230 380V330H120v-28"/>
+            <text x="312" y="482" text-anchor="middle">Not better yet? Change it again</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="scene contact" id="contact" aria-labelledby="contact-title">
+    <div class="stage">
+      <svg class="doodle plane" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="trail" d="M40 330C220 330 260 120 420 150S560 330 700 250 860 60 940 70" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/><g class="jet"><path d="M-22 -14L24 0L-22 14L-12 0Z M-12 0L24 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g></svg>
+      <div class="copy">
+        <h2 id="contact-title">Let's talk</h2>
+        <p class="big">Open to software engineering roles in the United Kingdom.</p>
+        <p class="email"><a href="mailto:matthewchristensen888@gmail.com">matthewchristensen888@gmail.com</a></p>
+        <p class="links"><a href="matthew-christensen-cv.pdf">Download my CV</a><a href="http://www.linkedin.com/in/matthew-christensen-59b599230">LinkedIn</a><a href="https://github.com/mattchris3">GitHub</a></p>
+      </div>
+      <p class="small">Matthew Christensen, 2026.</p>
+    </div>
+  </section>
+</main>
+<script src="widgets.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
