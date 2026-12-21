@@ -159,6 +159,7 @@ p { margin: 0; }
 /* Project widgets */
 .proj .widget { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 3vw 4vw; place-items: stretch; }
 .widget svg { width: 100%; max-width: 600px; max-height: 56vh; margin: 0 auto; overflow: visible; }
+.widget svg { -webkit-user-select: none; user-select: none; }
 .widget text { fill: var(--on-dark); font: 14px "Space Grotesk", system-ui, sans-serif; }
 .widget .small { font-size: 13px; }
 .lines rect, .lines path { fill: none; stroke: var(--on-dark); stroke-width: 1.6; }
@@ -187,47 +188,108 @@ p { margin: 0; }
 .svc.done { fill: #20402f; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .controls button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: #3a3a35; color: var(--on-dark); cursor: pointer; }
-.controls button:hover { background: #4a4a44; }
+@media (hover: hover) { .controls button:hover { background: #4a4a44; } }
 .controls button:focus-visible, .controls input:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
 .controls input { font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 4px; background: #121211; color: var(--on-dark); flex: 1 1 240px; }
 .status { text-align: center; color: var(--muted-dark) !important; font-size: 15px !important; min-height: 3em; margin: 0; }
 
-@media (max-width: 800px) {
+/* Phones and small tablets, upright or on their side.
+   Experience, Work and Contact scroll like a normal page. The intro photo and the two
+   step-by-step drawings stay pinned. main.js uses the same two media queries. */
+@media (max-width: 800px), (max-height: 500px) {
+  .top { padding: 8px 24px; gap: 0 24px; }
   .top div { gap: 16px; }
-  .hero .copy { width: auto; right: 24px; top: 96px; bottom: auto; }
-  .hero .media { clip-path: inset(58% 0 0 0); }
-  .work .stage { padding-top: 80px; }
-  .proj { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 24px; }
-  .proj .text { padding-bottom: 0; gap: 10px; }
-  .proj p { font-size: 16px; }
-  .proj figure { margin: 0 -24px; padding: 24px; }
-  .exp .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 26% 1fr; }
-  .exp .copy { padding: 32px 24px; justify-content: flex-start; }
-  .exp h2 { margin-bottom: 24px; }
-  .items { gap: 14px; }
-  .items p { font-size: 14px; line-height: 1.45; }
-  .items .when { font-size: 13px; margin-bottom: 2px; }
-  .items h3 { font-size: 17px; margin-bottom: 4px; }
-  .exp h2 { font-size: 32px; }
-  .credit { margin-top: 14px; }
-  .contact .email { font-size: 19px; }
-  .plane { top: 12vh; height: 30vh; }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+
+  /* 100lvh fills the screen once the browser bar hides, --bar keeps content clear of it before that */
+  .scene { --bar: calc(100lvh - 100svh); }
+  .stage { height: 100vh; height: 100lvh; }
+  .hero { height: 220vh; }
   .hero-doodle { display: none; }
-  .proj .widget { padding: 12px 16px; gap: 8px; }
-  .widget svg { max-height: 30vh; }
-  .controls button { font-size: 14px; padding: 0 10px; }
-  .status { font-size: 13px !important; min-height: 2.8em; }
-  .proj .meta { display: none; }
-.process .stage, .brain .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px; padding: 76px 24px 20px; align-items: start; }
-.process .copy, .brain .copy { gap: 10px; }
-.process h2, .brain h2 { font-size: 32px; }
-.process .lede, .brain .lede { font-size: 15px; line-height: 1.45; }
-  .steps { margin-top: 6px; }
-  .steps h3 { font-size: 24px; margin-bottom: 6px; }
-  .steps p { font-size: 15px; line-height: 1.5; }
-  .loop { max-height: 100%; height: 100%; }
-  .loop text { font-size: 21px; }
-  .map text { font-size: 16px; }
+  .hero .caption { right: 24px; bottom: calc(24px + var(--bar, 0px)); }
+
+  .exp, .work, .contact { height: auto; }
+  .exp .stage, .work .stage, .contact .stage { position: relative; height: auto; will-change: auto; }
+  .exp h2, .work h2, .process h2, .brain h2 { font-size: 36px; }
+
+  .exp .stage { grid-template-columns: minmax(0, 1fr); }
+  .exp .media { height: 36vh; height: 36svh; }
+  .exp .media img { object-position: 75% 25%; }
+  .exp .copy { padding: 40px 24px 64px; }
+  .exp h2 { margin-bottom: 28px; }
+  .items { gap: 32px; }
+  .items li { grid-template-columns: 32px minmax(0, 1fr); gap: 16px; }
+  .ico { width: 32px; height: 32px; }
+  .items h3 { font-size: 20px; }
+  .items p { font-size: 16px; }
+  .items .when { font-size: 15px; }
+
+  .work .stage { display: block; padding: 64px 24px 0; }
+  .projects { gap: 56px; }
+  .proj, .js .proj { grid-area: auto; grid-template-columns: minmax(0, 1fr); gap: 24px; opacity: 1; transform: none; pointer-events: auto; }
+  .proj .text { padding-bottom: 0; gap: 12px; }
+  .proj p { font-size: 17px; }
+  .proj .links { gap: 0 24px; }
+  .proj .links a, .contact .links a, .contact .email a { display: inline-flex; align-items: center; min-height: 44px; }
+  .proj .widget { margin: 0 -24px; padding: 28px 16px 20px; }
+  .widget svg { max-height: none; }
+  .controls button { padding: 0 12px; }
+
+  /* The heading scrolls away first, then the step and its drawing pin. --head is its height, set in main.js */
+  .process { height: 500vh; }
+  .brain { height: 320vh; }
+  .process .stage, .brain .stage {
+    top: calc(-1 * var(--head, 0px));
+    height: calc(var(--head, 0px) + 100vh); height: calc(var(--head, 0px) + 100lvh);
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr);
+    gap: 0; align-items: start; padding: 64px 24px calc(16px + var(--bar, 0px));
+  }
+  .process .copy, .brain .copy { display: contents; }
+  .process .lede, .brain .lede { font-size: 17px; margin: 16px 0 40px; max-width: 34em; }
+  .steps { margin: 0 0 16px; }
+  .steps h3 { font-size: 28px; margin-bottom: 8px; }
+  .steps p { font-size: 16px; line-height: 1.5; }
+  .loop { width: calc(100% + 24px); margin: 0 -12px; height: 100%; max-height: none; }
+  .loop text { font-size: 20px; }
+  .map .depts text { font-size: 18px; }
+  .map .art .box text { font-size: 17px; }
+
+  .contact .stage { min-height: 100vh; min-height: 100svh; padding-bottom: 24px; }
+  .contact .copy { gap: 16px; padding: 48vh 0 40px; padding-top: 42svh; }
+  .contact .email { font-size: clamp(14px, 4.7vw, 32px); }
+  .contact .links { gap: 0 28px; }
+  .plane { top: 8vh; height: 30vh; }
+}
+
+@media (max-width: 379px) { .top { font-size: 15px; } .top div { gap: 12px; } }
+
+/* Upright: intro text above, photo below. main.js starts the photo right under the text */
+@media (max-width: 800px) and (min-height: 501px) {
+  .hero .copy { width: auto; right: 24px; top: 104px; bottom: auto; }
+  .hero h1 { font-size: clamp(40px, 12vw, 80px); margin-bottom: 16px; }
+  .hero .lead { line-height: 1.4; }
+  .hero .sub { font-size: 16px; line-height: 1.5; }
+  .hero .media { clip-path: inset(66% 0 0 0); }
+}
+
+/* On its side: two columns, tighter type. The name is left out of the menu so the links stay off the photo */
+@media (max-height: 500px) {
+  .top { right: 46%; font-size: 15px; }
+  .top > a { display: none; }
+  .hero .copy { top: 72px; bottom: auto; width: 46%; }
+  .hero h1 { font-size: clamp(32px, 5.4vw, 48px); margin-bottom: 12px; }
+  .hero .lead { font-size: 18px; line-height: 1.35; }
+  .hero .sub { font-size: 15px; line-height: 1.45; }
+  .exp .media { height: 60vh; height: 60svh; }
+  .proj, .js .proj { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .proj .widget { margin-left: 0; }
+  .process .stage, .brain .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 32px; }
+  .process h2, .brain h2, .process .lede, .brain .lede { grid-column: 1 / -1; }
+  .steps { grid-area: 3 / 1; }
+  .steps p { font-size: 15px; line-height: 1.45; }
+  .loop { grid-area: 3 / 2; width: 100%; margin: 0; }
+  .contact .copy { padding-top: 64px; }
+  .plane { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -255,16 +317,22 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) and (min-width: 801px) {
   .hero .media img { transform: translateX(27vw); }
 }
-@media (max-width: 800px) {
-  .exp .media img { object-position: 75% 25%; }
+@media (prefers-reduced-motion: reduce) and (max-width: 800px), (prefers-reduced-motion: reduce) and (max-height: 500px) {
+  .stage { min-height: 0; }
+  .exp .stage { min-height: 0; }
+  .exp .media { min-height: 0; }
+  .process .stage, .brain .stage { height: auto; top: 0; }
+  .loop { height: auto; }
 }
-@media (max-width: 800px) and (max-height: 760px) {
-  .exp .stage { grid-template-rows: 12% 1fr; }
-  .exp .copy { padding-top: 20px; }
-  .exp h2 { font-size: 28px; margin-bottom: 14px; }
-  .items { gap: 10px; }
-  .items p { font-size: 13px; }
-  .credit { display: none; }
+@media (prefers-reduced-motion: reduce) and (max-width: 800px) and (min-height: 501px) {
+  .hero .stage { display: flex; flex-direction: column; }
+  .hero .copy { position: static; padding: 104px 24px 32px; }
+  .hero .media { position: relative; inset: auto; height: 56vh; clip-path: none !important; }
+  .hero .media img { object-position: 50% 90%; }
+}
+@media (prefers-reduced-motion: reduce) and (max-height: 500px) {
+  .hero .stage { min-height: 100vh; }
+  .hero .caption { display: none; }
 }
 
 @media (max-height: 760px) and (min-width: 801px) { .hero-doodle { display: none; } }

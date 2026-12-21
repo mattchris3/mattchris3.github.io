@@ -117,7 +117,8 @@
       const start = [[200, 140], [95, 70], [105, 225], [305, 65], [315, 215], [200, 40], [205, 255]];
       const base = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [3, 4], [1, 5], [3, 5]];
       let nodes, links, pending = null, drag = null, raf = 0;
-      const linkG = el('g', {}, svg), nodeG = el('g', {}, svg);
+      const linkG = el('g', {}, svg), nodeG = el('g', {}, svg), dots = [];
+      const label = el('text', { 'text-anchor': 'middle', class: 'small labels' }, svg);
       const reset = () => {
         nodes = start.map(([x, y], i) => ({ x, y, vx: 0, vy: 0, i }));
         links = base.map(([a, b]) => ({ a, b, ok: true }));
@@ -126,7 +127,7 @@
       const degree = i => links.filter(l => l.ok && (l.a === i || l.b === i)).length;
       let hover = -1;
       const render = () => {
-        linkG.innerHTML = ''; nodeG.innerHTML = '';
+        linkG.innerHTML = '';
         links.forEach(l => {
           const A = nodes[l.a], B = nodes[l.b];
           const lit = hover >= 0 && (l.a === hover || l.b === hover);
@@ -134,9 +135,16 @@
         });
         nodes.forEach(n => {
           const r = 7 + degree(n.i) * 2.5;
-          const c = el('circle', { cx: n.x, cy: n.y, r, class: 'node' + (hover === n.i ? ' lit' : ''), 'data-i': n.i }, nodeG);
-          if (hover === n.i) el('text', { x: n.x, y: n.y - r - 8, 'text-anchor': 'middle', class: 'small labels' }, nodeG).textContent = `${names[n.i]}: ${degree(n.i)} verified`;
+          // Circles are kept between frames, because removing one under a finger can end the drag
+          const c = dots[n.i] ??= el('circle', { 'data-i': n.i }, nodeG);
+          c.setAttribute('cx', n.x); c.setAttribute('cy', n.y); c.setAttribute('r', r);
+          c.setAttribute('class', 'node' + (hover === n.i ? ' lit' : ''));
+          if (hover === n.i) {
+            label.setAttribute('x', Math.min(340, Math.max(60, n.x))); label.setAttribute('y', n.y - r - 8);
+            label.textContent = `${names[n.i]}: ${degree(n.i)} verified`;
+          }
         });
+        if (hover < 0) label.textContent = '';
       };
       // A light spring layout keeps the graph moving after a drag
       const tick = () => {
@@ -157,9 +165,18 @@
       };
       const kick = () => { if (!raf && !reduce) raf = requestAnimationFrame(tick); };
       const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+      // A finger only has to land near a circle. Anywhere else on the graph still scrolls the page.
+      const near = e => {
+        const p = pt(e), d = n => Math.hypot(n.x - p.x, n.y - p.y);
+        const n = nodes.reduce((a, b) => (d(b) < d(a) ? b : a));
+        return d(n) < 26 ? n : null;
+      };
+      svg.addEventListener('touchstart', e => { if (e.touches.length === 1 && near(e.touches[0])) e.preventDefault(); }, { passive: false });
       svg.addEventListener('pointerdown', e => {
-        const c = e.target.closest('.node'); if (!c) return;
-        drag = nodes[+c.dataset.i]; hover = drag.i; svg.setPointerCapture(e.pointerId); kick();
+        const c = e.target.closest('.node');
+        const n = c ? nodes[+c.dataset.i] : e.pointerType === 'touch' ? near(e) : null;
+        if (!n) return;
+        drag = n; hover = drag.i; svg.setPointerCapture(e.pointerId); kick();
       });
       svg.addEventListener('pointermove', e => {
         if (drag) { const p = pt(e); drag.x = Math.min(385, Math.max(15, p.x)); drag.y = Math.min(285, Math.max(15, p.y)); return; }
