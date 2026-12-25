@@ -32,7 +32,7 @@ p { margin: 0; }
 .hero .caption { position: absolute; left: 24px; bottom: 24px; background: var(--dark); color: var(--on-dark); padding: 12px 16px; font-size: 16px; opacity: 0; }
 
 /* Work */
-.work { height: 420vh; }
+.work { height: 525vh; }
 .work .stage { background: var(--dark); color: var(--on-dark); display: grid; grid-template-rows: auto 1fr; padding: 96px 24px 0; }
 .work h2 { font-size: clamp(36px, 4.4vw, 60px); font-weight: 700; margin-bottom: 32px; }
 .projects { display: grid; position: relative; min-height: 0; }
@@ -186,6 +186,15 @@ p { margin: 0; }
 .node.lit { fill: var(--accent-dark); }
 .svc { fill: #34342f; transition: fill .3s; }
 .svc.done { fill: #20402f; }
+.stock-row { transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
+.stock-row .bar { fill: #45453f; }
+.stock-row .left { fill: var(--accent-dark); }
+.stock-row.late .left { fill: #ff8a65; }
+.stock-row .due { stroke: var(--on-dark); stroke-width: 2; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.stock-row.idle .bar, .stock-row.idle .left, .stock-row.idle .due { display: none; }
+/* Short laptop screens: keep the answer under the buttons in view */
+@media (min-width: 801px) and (min-height: 501px) { .widget[data-w=plumb] svg { max-height: min(56vh, calc(100vh - 380px)); } }
+@media (prefers-reduced-motion: reduce) { .stock-row, .stock-row .due { transition: none; } }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .controls button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: #3a3a35; color: var(--on-dark); cursor: pointer; }
 @media (hover: hover) { .controls button:hover { background: #4a4a44; } }

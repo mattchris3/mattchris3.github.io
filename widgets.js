@@ -267,6 +267,82 @@
       });
       input.addEventListener('keydown', e => { if (e.key === 'Enter') bar.querySelector('button').click(); });
       status.textContent = 'Edit the list, then run the checks.';
+    },
+
+    plumb(fig) {
+      const { svg, bar, status } = shell(fig, 'Plumb: what is running out in a made-up shop, and how long each item will last', [
+        ['out', "What's running out?"], ['idle', "What isn't selling?"], ['delivery', 'Make delivery slower']
+      ]);
+      // An invented furniture shop: name, in stock, sold in the last 90 days, days since the last sale
+      const items = [
+        ['Oak dining chair', 72, 360, 0], ['Folding chair', 45, 240, 1], ['Black bar stool', 9, 210, 0], ['Brass desk lamp', 4, 150, 0],
+        ['Walnut coffee table', 6, 90, 1], ['Tall bookshelf', 7, 52, 3], ['Ash bedside table', 0, 41, 6], ['Three-seat sofa', 2, 38, 2],
+        ['Round side table', 26, 33, 4], ['Wool rug', 10, 31, 2], ['Linen floor lamp', 30, 28, 5], ['Green armchair', 14, 20, 8],
+        ['Double bed frame', 12, 19, 7], ['Two-door wardrobe', 9, 11, 12], ['Steel wine rack', 27, 0, 241], ['Grey shoe bench', 18, 0, 175],
+        ['Pine writing desk', 11, 0, 132], ['Velvet footstool', 33, 0, 108], ['White TV stand', 8, 0, 97]
+      ].map(([name, stock, sold, since]) => ({ name, stock, sold, since }));
+      const WINDOW = 90, SCALE = 45, SHOWN = 6;
+      const x = days => 10 + Math.min(days, SCALE) / SCALE * 380;
+      const title = el('text', { x: 10, y: 14, class: 'labels' }, svg);
+      const note = el('text', { x: 10, y: 34, class: 'small' }, svg);
+      items.forEach(it => {
+        it.g = el('g', { class: 'stock-row' }, svg);
+        el('text', { x: 10, y: 13, class: 'small' }, it.g).textContent = it.name;
+        it.say = el('text', { x: 390, y: 13, 'text-anchor': 'end', class: 'small' }, it.g);
+        el('rect', { x: 10, y: 21, width: 380, height: 6, rx: 3, class: 'bar' }, it.g);
+        it.fill = el('rect', { x: 10, y: 21, height: 6, rx: 3, class: 'left' }, it.g);
+        it.due = el('path', { d: 'M0 17v14', class: 'due' }, it.g);
+      });
+      let delivery = 14, view = 'out';
+
+      // The same rules as Plumb's database views
+      const work = () => items.forEach(it => {
+        it.days = it.sold > 0 ? Math.floor(it.stock * WINDOW / it.sold) : null;
+        it.risk = it.days !== null && it.days < delivery ? Math.round(it.sold / WINDOW * (delivery - it.days)) : 0;
+        it.state = it.stock <= 0 ? 'out of stock' : it.days !== null && it.days <= delivery ? 'order now' : 'order soon';
+      });
+      const draw = () => {
+        work();
+        const warning = delivery + 15;
+        const list = view === 'out'
+          ? items.filter(it => it.days !== null && it.days <= warning).sort((a, b) => b.risk - a.risk || a.days - b.days || b.sold - a.sold)
+          : items.filter(it => it.stock > 0 && it.sold <= 0).sort((a, b) => b.since - a.since);
+        items.forEach(it => {
+          const i = list.indexOf(it), on = i >= 0 && i < SHOWN;
+          it.g.style.opacity = on ? 1 : 0;
+          it.g.style.transform = `translateY(${46 + (on ? i : SHOWN) * 42}px)`;
+          it.g.setAttribute('aria-hidden', !on);
+          if (!on) return;
+          it.g.setAttribute('class', 'stock-row' + (view === 'idle' ? ' idle' : it.state === 'order soon' ? '' : ' late'));
+          it.say.textContent = view === 'idle' ? `${it.stock} in stock, last sold ${it.since} days ago`
+            : it.state === 'out of stock' ? it.state : `${it.days} ${it.days === 1 ? 'day' : 'days'} left, ${it.state}`;
+          it.fill.setAttribute('width', x(it.days ?? 0) - 10);
+          it.due.style.transform = `translateX(${x(delivery)}px)`;
+        });
+        title.textContent = view === 'out' ? "What's running out?" : "What isn't selling?";
+        note.textContent = view === 'out' ? `White mark: a reorder arrives in ${delivery} days` : `Nothing sold in ${WINDOW} days`;
+        return list;
+      };
+      const answer = () => {
+        const list = draw();
+        if (view === 'idle') return `${list.length} items are in stock but haven't sold in ${WINDOW} days. Plumb says to check why before reordering.`;
+        const first = list[0];
+        return `${list.length} items, most sales at risk first. ${first.name} has ${first.stock} left and sells about ${Math.round(first.sold * 7 / WINDOW)} a week.`;
+      };
+      bar.addEventListener('click', e => {
+        const b = e.target.closest('button'), a = b?.dataset.a;
+        if (!a) return;
+        if (a !== 'delivery') { view = a; status.textContent = answer(); return; }
+        view = 'out';
+        delivery = delivery === 14 ? 30 : 14;
+        bar.querySelector('[data-a=delivery]').textContent = delivery === 14 ? 'Make delivery slower' : 'Make delivery faster';
+        const list = draw(), mover = items[0];
+        status.textContent = delivery === 30
+          ? `${mover.name} moves up to number ${list.indexOf(mover) + 1}. Its ${mover.stock} in stock won't last until a delivery 30 days away.`
+          : `With delivery in 14 days, ${mover.name} can wait a little: ${mover.stock} in stock lasts ${mover.days} days.`;
+      });
+      draw();
+      status.textContent = 'This furniture shop is made up. Ask a question, or change how long delivery takes.';
     }
   };
 

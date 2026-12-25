@@ -75,6 +75,15 @@
           </div>
           <figure class="widget" data-w="ip" aria-label="Try IP Checker: run six checks on a list of addresses"><noscript><svg viewBox="0 0 400 300" role="img" aria-label="A gateway sending requests to six services"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="125" width="110" height="50" rx="4"/><path d="M120 150L250 35M120 150L250 81M120 150L250 127M120 150L250 173M120 150L250 219M120 150L250 265"/><rect x="250" y="22" width="140" height="26" rx="3"/><rect x="250" y="68" width="140" height="26" rx="3"/><rect x="250" y="114" width="140" height="26" rx="3"/><rect x="250" y="160" width="140" height="26" rx="3"/><rect x="250" y="206" width="140" height="26" rx="3"/><rect x="250" y="252" width="140" height="26" rx="3"/></g><g fill="currentColor" text-anchor="middle"><text x="65" y="155">Gateway</text><text x="320" y="40">C#</text><text x="320" y="86">C#</text><text x="320" y="132">Python</text><text x="320" y="178">Node.js</text><text x="320" y="224">PHP</text><text x="320" y="270">PHP</text></g></svg></noscript></figure>
         </article>
+        <article class="proj">
+          <div class="text">
+            <h3>Plumb</h3>
+            <p>Lets the owner of a small shop ask plain questions about their own stock and sales. It turns the messy exports from their accounting software into one standard set of data, and works out every figure in the database instead of leaving it to the AI. The assistant can only look things up through read-only tools, and each lookup goes in a tamper-evident log.</p>
+            <p class="meta">Python, PostgreSQL, TypeScript, Claude API, MCP. Early version, running on made-up data.</p>
+            <p class="links"><a href="https://github.com/mattchris3/plumb">Code</a></p>
+          </div>
+          <figure class="widget" data-w="plumb" aria-label="Try Plumb: ask a made-up furniture shop what is running out and change its delivery time"><noscript><svg viewBox="0 0 400 300" role="img" aria-label="A shop's exports become standard data, the database works out the figures, and the assistant answers from them"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="30" width="110" height="50" rx="4"/><rect x="145" y="30" width="110" height="50" rx="4"/><rect x="280" y="30" width="110" height="50" rx="4"/><rect x="280" y="190" width="110" height="50" rx="4"/><path d="M120 55h25M255 55h25M335 80v110"/></g><g fill="currentColor" text-anchor="middle"><text x="65" y="60">Exports</text><text x="200" y="60">Clean data</text><text x="335" y="60">Figures</text><text x="335" y="220">Assistant</text></g></svg></noscript></figure>
+        </article>
       </div>
     </div>
   </section>
@@ -153,20 +162,21 @@
         <h2 id="brain-title">A second brain for the work</h2>
         <p class="lede">I keep a written system that any AI or person can read: who does which job, what we decided and what we learned. It's how the work gets better from one project to the next, with evidence instead of guesses.</p>
         <ol class="steps">
-          <li data-i="0"><h3>Store</h3><p>A lead hands each job to one of five departments with a written brief. Every rule, decision and lesson is filed where it belongs: standing rules, a dated journal, reusable knowledge and each project's own notes. Personal details live in a separate store that is only opened with my yes.</p></li>
-          <li data-i="1"><h3>Review</h3><p>Each department is tested on a real task against a checklist fixed before the run. A fresh reviewer scores every line as pass, partly or fail, checks the evidence itself instead of trusting the report, and I judge last.</p></li>
-          <li data-i="2"><h3>Adjust</h3><p>Every partly or fail becomes a change to that department's instructions, or a written reason to leave it. The same task then runs again from scratch to prove the change helped. A lesson only becomes a rule once I agree.</p></li>
+          <li data-i="0"><h3>Store</h3><p>A lead hands each job to one of six departments with a written brief. Every rule, decision and lesson is filed where it belongs: standing rules, a dated journal, reusable knowledge and each project's own notes. Personal details live in a separate store that is only opened with my yes.</p></li>
+          <li data-i="1"><h3>Review</h3><p>Each department is tried on a real task. The standard for scoring it is a checklist fixed before the run and a fresh reviewer, who marks every line pass, partly or fail and checks the evidence instead of trusting the report. I judge last.</p></li>
+          <li data-i="2"><h3>Adjust</h3><p>What goes wrong becomes a change to that department's instructions, or a written reason to leave it. The next step is to run the same task again from scratch, to see whether the change helped. A lesson only becomes a rule once I agree.</p></li>
         </ol>
       </div>
-      <svg class="loop map" viewBox="0 0 600 520" role="img" aria-label="A lead hands work to five departments, coding, design, research, content and office, which write to four kinds of memory: rules, journal, knowledge and project notes">
-        <g class="wire"><path d="M300 60v24M60 84h464M60 84v26M176 84v26M292 84v26M408 84v26M524 84v26M60 146v36M176 146v36M292 146v36M408 146v36M524 146v36M60 182h464M120 182v38M240 182v38M360 182v38M480 182v38"/></g>
+      <svg class="loop map" viewBox="0 0 600 520" role="img" aria-label="A lead hands work to six departments, coding, design, research, content, office and testing, which write to four kinds of memory: rules, journal, knowledge and project notes">
+        <g class="wire"><path d="M300 60v24M54 84h490M54 84v26M152 84v26M250 84v26M348 84v26M446 84v26M544 84v26M54 146v36M152 146v36M250 146v36M348 146v36M446 146v36M544 146v36M54 182h490M120 182v38M240 182v38M360 182v38M480 182v38"/></g>
         <g class="box lead"><rect x="250" y="20" width="100" height="40" rx="4"/><text x="300" y="45" text-anchor="middle">Lead</text></g>
         <g class="depts">
-          <g class="box"><rect x="12" y="110" width="96" height="36" rx="4"/><text x="60" y="133" text-anchor="middle">Coding</text></g>
-          <g class="box" data-k="design"><rect x="128" y="110" width="96" height="36" rx="4"/><text x="176" y="133" text-anchor="middle">Design</text></g>
-          <g class="box"><rect x="244" y="110" width="96" height="36" rx="4"/><text x="292" y="133" text-anchor="middle">Research</text></g>
-          <g class="box"><rect x="360" y="110" width="96" height="36" rx="4"/><text x="408" y="133" text-anchor="middle">Content</text></g>
-          <g class="box"><rect x="476" y="110" width="96" height="36" rx="4"/><text x="524" y="133" text-anchor="middle">Office</text></g>
+          <g class="box"><rect x="9" y="110" width="90" height="36" rx="4"/><text x="54" y="133" text-anchor="middle">Coding</text></g>
+          <g class="box" data-k="design"><rect x="107" y="110" width="90" height="36" rx="4"/><text x="152" y="133" text-anchor="middle">Design</text></g>
+          <g class="box"><rect x="205" y="110" width="90" height="36" rx="4"/><text x="250" y="133" text-anchor="middle">Research</text></g>
+          <g class="box"><rect x="303" y="110" width="90" height="36" rx="4"/><text x="348" y="133" text-anchor="middle">Content</text></g>
+          <g class="box"><rect x="401" y="110" width="90" height="36" rx="4"/><text x="446" y="133" text-anchor="middle">Office</text></g>
+          <g class="box"><rect x="499" y="110" width="90" height="36" rx="4"/><text x="544" y="133" text-anchor="middle">Testing</text></g>
         </g>
         <g class="files">
           <g class="file" data-k="rules"><path d="M92 220h44l12 12v48h-56z"/><text x="120" y="302" text-anchor="middle">Rules</text></g>
