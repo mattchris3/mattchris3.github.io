@@ -186,15 +186,19 @@ p { margin: 0; }
 .node.lit { fill: var(--accent-dark); }
 .svc { fill: #34342f; transition: fill .3s; }
 .svc.done { fill: #20402f; }
-.stock-row { transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
-.stock-row .bar { fill: #45453f; }
-.stock-row .left { fill: var(--accent-dark); }
-.stock-row.late .left { fill: #ff8a65; }
-.stock-row .due { stroke: var(--on-dark); stroke-width: 2; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.stock-row.idle .bar, .stock-row.idle .left, .stock-row.idle .due { display: none; }
+.scrap { transition: transform .9s cubic-bezier(.3,.8,.2,1); }
+.scrap .paper, .scrap .value, .clean { transition: opacity .45s ease; }
+.scrap .paper rect { fill: var(--on-dark); stroke: var(--dark-2); }
+.widget .scrap .paper text { fill: var(--dark); font-size: 12px; }
+.scrap .value, .clean { opacity: 0; }
+.done .paper { opacity: 0; }
+.done .value, .done .clean { opacity: 1; transition-delay: .5s; }
+.widget .head { fill: var(--muted-dark); }
+.widget .todo { font-weight: 700; fill: var(--accent-dark); }
+.widget .todo.late { fill: #ff8a65; }
 /* Short laptop screens: keep the answer under the buttons in view */
 @media (min-width: 801px) and (min-height: 501px) { .widget[data-w=plumb] svg { max-height: min(56vh, calc(100vh - 380px)); } }
-@media (prefers-reduced-motion: reduce) { .stock-row, .stock-row .due { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .scrap, .scrap .paper, .scrap .value, .clean { transition: none !important; } }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .controls button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: #3a3a35; color: var(--on-dark); cursor: pointer; }
 @media (hover: hover) { .controls button:hover { background: #4a4a44; } }
